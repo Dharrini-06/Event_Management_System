@@ -1,7 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
-const Event = require("../backend/models/Event");
-const Registration = require("../backend/models/Registration");
+const Event = require("../models/Event");
+const Registration = require("../models/Registration");
 const { authenticateToken, authorizeRoles } = require("../Middleware/auth");
 
 const router = express.Router();
