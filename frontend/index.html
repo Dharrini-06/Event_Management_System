@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management System</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <button class="brand" type="button" data-page="events">EventHub</button>
+        <div id="navActions" class="nav-actions"></div>
+    </nav>
+
+    <main class="container">
+        <section id="alert" class="alert" aria-live="polite"></section>
+
+        <section id="authView" class="view">
+            <div class="auth-card">
+                <div class="auth-tabs">
+                    <button id="loginTab" class="active" type="button">Login</button>
+                    <button id="registerTab" type="button">Register</button>
+                </div>
+                <h1 id="authTitle">Welcome back</h1>
+
+                <form id="authForm">
+                    <div id="nameField" class="form-field hidden">
+                        <label for="name">Full name</label>
+                        <input id="name" name="name" type="text" autocomplete="name">
+                    </div>
+                    <div class="form-field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" minlength="8" autocomplete="current-password" required>
+                    </div>
+                    <button id="authSubmit" class="primary-button" type="submit">Login</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="eventsView" class="view hidden">
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">Discover</p>
+                    <h1 id="eventsHeading">Available events</h1>
+                </div>
+                <button id="createEventButton" class="primary-button hidden" type="button">Create event</button>
+            </header>
+            <div id="eventsGrid" class="event-grid"></div>
+        </section>
+
+        <section id="createEventView" class="view hidden">
+            <div class="form-card">
+                <p class="eyebrow">Organizer</p>
+                <h1>Create an event</h1>
+                <form id="createEventForm">
+                    <div class="form-field">
+                        <label for="eventTitle">Title</label>
+                        <input id="eventTitle" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="eventDescription">Description</label>
+                        <textarea id="eventDescription" rows="4"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="eventDate">Event date</label>
+                            <input id="eventDate" type="datetime-local" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="eventCapacity">Capacity</label>
+                            <input id="eventCapacity" type="number" min="1" required>
+                        </div>
+                    </div>
+                    <div class="button-row">
+                        <button class="secondary-button" type="button" data-page="events">Cancel</button>
+                        <button class="primary-button" type="submit">Create event</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="registrationsView" class="view hidden">
+            <header class="page-header">
+                <div>
+                    <p class="eyebrow">My account</p>
+                    <h1>My registrations</h1>
+                </div>
+            </header>
+            <div id="registrationsGrid" class="event-grid"></div>
+        </section>
+    </main>
+
+    <script src="./js/app.js"></script>
+</body>
+</html>
